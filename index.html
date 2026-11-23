@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeoDetective | Case Files</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">✦</span><span>GEO<span class="brand-light">DETECTIVE</span></span></a>
+    <div class="top-status"><span class="status-dot"></span> FIELD OFFICE / ACTIVE CASE</div>
+    <div class="agent">AGENT <b>07</b></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">THE WORLD IS YOUR CRIME SCENE</p>
+        <h1>Every place leaves<br><em>a trace.</em></h1>
+        <p class="hero-copy">Follow the evidence. Read the geography. Find the missing explorer before the trail goes cold.</p>
+      </div>
+      <div class="case-stamp"><span>CLASSIFIED</span><strong>CASE FILES</strong><small>NO. 001—005</small></div>
+    </section>
+
+    <section class="dashboard">
+      <aside class="case-column">
+        <div class="case-heading">
+          <div><span class="live-dot"></span> CURRENT INVESTIGATION</div>
+          <span id="caseNumber">CASE 001</span>
+        </div>
+
+        <div class="case-card">
+          <div class="case-topline"><span>CONFIDENTIAL REPORT</span><span class="redacted">●●●</span></div>
+          <p class="case-kicker">MISSING PERSON</p>
+          <h2 id="caseTitle">The Vanishing Cartographer</h2>
+          <p id="caseStory" class="case-story">An explorer disappeared while tracing an ancient trade route. Your task is to identify the last known location.</p>
+          <div class="divider"></div>
+          <div class="evidence-title"><span>◈</span> EVIDENCE LOG</div>
+          <div id="clueList" class="clue-list">
+            <div class="clue locked"><span>01</span><p>Evidence will appear when the case begins.</p><b>LOCKED</b></div>
+          </div>
+          <button id="hintBtn" class="hint-btn" disabled>＋ Request next clue <span>−5 sec</span></button>
+          <p class="hint-note">Each additional clue costs 5 seconds.</p>
+        </div>
+
+        <div class="intel-grid">
+          <div class="intel"><span>TIME REMAINING</span><strong id="timer">90<small>s</small></strong></div>
+          <div class="intel"><span>CASE SCORE</span><strong id="score">0000</strong></div>
+          <div class="intel wide"><span>REMAINING LEADS</span><strong id="lives">♥ ♥ ♥</strong></div>
+        </div>
+
+        <button id="startBtn" class="main-btn">OPEN THE CASE <span>↗</span></button>
+        <button id="nextBtn" class="main-btn hidden">NEXT CASE <span>↗</span></button>
+        <button id="restartBtn" class="sub-btn hidden">Restart investigation</button>
+        <p class="small-instruction">FIELD NOTE: Zoom and pan the map. Click the suspected location to submit your lead.</p>
+      </aside>
+
+      <section class="map-column">
+        <div class="map-toolbar">
+          <div><span class="map-pulse"></span><b>GLOBAL INVESTIGATION MAP</b><small>LIVE POSITION ANALYSIS</small></div>
+          <div class="coords-label">LAT <span id="latReadout">—</span><br>LON <span id="lonReadout">—</span></div>
+        </div>
+        <div id="map" aria-label="Interactive world map. Click to submit a location." role="application"></div>
+        <div class="map-legend">
+          <span><i class="legend-dot guess-dot"></i> YOUR LEAD</span>
+          <span><i class="legend-dot target-dot"></i> VERIFIED LOCATION</span>
+          <span class="map-credit">MAP DATA © OPENSTREETMAP</span>
+        </div>
+        <div id="mapMessage" class="map-message">Awaiting authorization. Open the case to begin your investigation.</div>
+      </section>
+    </section>
+
+    <footer><span>GEODETECTIVE / FIELD OPERATIONS DIVISION</span><span>TRUST THE EVIDENCE. QUESTION THE DISTANCE.</span></footer>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-seal">✦</div>
+      <p class="eyebrow">INVESTIGATION REPORT</p>
+      <h2 id="modalTitle">Case closed</h2>
+      <p id="modalText"></p>
+      <div class="report-score"><span>TOTAL INVESTIGATION SCORE</span><strong id="finalScore">0000</strong></div>
+      <button id="modalBtn" class="main-btn">RETURN TO FIELD OFFICE <span>↗</span></button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+</html>
