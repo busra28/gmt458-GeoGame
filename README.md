@@ -249,14 +249,16 @@ These resources provide the geographical foundation for the game's location-base
 
 ## 10. AI Assistance and Learning
 
-ChatGPT was used as an AI-assisted learning and development tool during the project.
+## 10. AI Assistance and Learning
 
-It helped with understanding HTML, CSS, and JavaScript concepts, organizing the game structure, developing the interactive map functionality, implementing game mechanics, and troubleshooting programming issues.
+AI tools were used occasionally as supplementary learning and troubleshooting resources during the development of this project.
 
-The development process also provided an opportunity to understand how web technologies can be combined to create an interactive geographic application.
+ChatGPT was consulted mainly when encountering programming errors or difficulties during implementation. It provided guidance on understanding HTML, CSS, and JavaScript concepts, identifying possible causes of errors, and suggesting solutions when needed.
 
-**AI Tool:** ChatGPT  
-**Interaction URL:** [Insert your shared ChatGPT conversation link here]
+The AI tool wasn't used to generate the entire project or replace the development process. The design decisions, project structure, implementation, testing, and modifications were carried out as part of the individual development process.
+
+This experience helped improve problem-solving skills, understand web development concepts, and gain practical experience in developing an interactive geographical game.
+
 
 ## 11. Learning Outcomes
 
