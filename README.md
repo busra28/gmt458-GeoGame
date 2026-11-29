@@ -1,5 +1,8 @@
-# ROTA – Interactive Türkiye GeoGame
+# ROTA – Türkiye'yi Keşfet
 
+🌐 **Live Website:** https://busra28.github.io/gmt458-GeoGame/
+
+🎮 **Interactive Geography Game**
 
 **Course:** GMT 458 – Web GIS  
 **Assignment:** Assignment 2 – GeoGame  
