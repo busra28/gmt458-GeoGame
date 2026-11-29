@@ -1,96 +1,506 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GeoDetective | Case Files</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <meta name="theme-color" content="#102f43">
+  <title>ROTA — Türkiye'yi Keşfet</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="grain"></div>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-icon">✦</span><span>GEO<span class="brand-light">DETECTIVE</span></span></a>
-    <div class="top-status"><span class="status-dot"></span> FIELD OFFICE / ACTIVE CASE</div>
-    <div class="agent">AGENT <b>07</b></div>
-  </header>
 
-  <main class="shell">
-    <section class="hero">
-      <div>
-        <p class="eyebrow">THE WORLD IS YOUR CRIME SCENE</p>
-        <h1>Every place leaves<br><em>a trace.</em></h1>
-        <p class="hero-copy">Follow the evidence. Read the geography. Find the missing explorer before the trail goes cold.</p>
+  <div class="noise"></div>
+
+  <!-- ANA MENÜ -->
+  <section id="homeScreen" class="screen home-screen">
+
+    <div id="homeMap"></div>
+    <div class="home-map-overlay"></div>
+
+    <header class="home-header">
+      <div class="brand">
+        <span class="brand-symbol">✳</span>
+        ROTA<span class="brand-dot">.</span>
       </div>
-      <div class="case-stamp"><span>CLASSIFIED</span><strong>CASE FILES</strong><small>NO. 001—005</small></div>
-    </section>
 
-    <section class="dashboard">
-      <aside class="case-column">
-        <div class="case-heading">
-          <div><span class="live-dot"></span> CURRENT INVESTIGATION</div>
-          <span id="caseNumber">CASE 001</span>
+      <div class="header-caption">
+        TURKEY DISCOVERY
+        <span class="online-dot"></span>
+        ONLINE
+      </div>
+    </header>
+
+    <div class="map-coordinate coordinate-one">
+      41° 00' N
+      <small>İSTANBUL</small>
+    </div>
+
+    <div class="map-coordinate coordinate-two">
+      39° 55' N
+      <small>ANKARA</small>
+    </div>
+
+    <div class="map-coordinate coordinate-three">
+      38° 25' N
+      <small>İZMİR</small>
+    </div>
+
+    <!-- Animasyonlu dekoratif ikonlar -->
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+
+    <div class="floating-icon music-float">
+      <span>♫</span>
+      <small>MUSIC</small>
+    </div>
+
+    <div class="floating-icon sport-float">
+      <span>⚽</span>
+      <small>SPORT</small>
+    </div>
+
+    <div class="floating-icon art-float">
+      <span>✦</span>
+      <small>ART</small>
+    </div>
+
+    <div class="floating-icon trivia-float">
+      <span>?</span>
+      <small>TRIVIA</small>
+    </div>
+
+    <!-- Ana açılış alanı -->
+    <main class="hero">
+
+      <div class="hero-topline">
+        <span></span>
+        THE TURKISH DISCOVERY EXPERIENCE
+        <span></span>
+      </div>
+
+      <div class="hero-title">
+        <div class="title-small">FIND YOUR</div>
+        <h1>RO<span>T</span>A<span class="title-period">.</span></h1>
+        <div class="title-bottom">DISCOVER TÜRKİYE</div>
+      </div>
+
+      <p class="hero-description">
+        Bilgini keşfet. Rotanı çiz.
+      </p>
+
+      <div class="category-strip">
+        <div class="category-chip chip-music">
+          <span>♫</span> MUSIC
         </div>
 
-        <div class="case-card">
-          <div class="case-topline"><span>CONFIDENTIAL REPORT</span><span class="redacted">●●●</span></div>
-          <p class="case-kicker">MISSING PERSON</p>
-          <h2 id="caseTitle">The Vanishing Cartographer</h2>
-          <p id="caseStory" class="case-story">An explorer disappeared while tracing an ancient trade route. Your task is to identify the last known location.</p>
-          <div class="divider"></div>
-          <div class="evidence-title"><span>◈</span> EVIDENCE LOG</div>
-          <div id="clueList" class="clue-list">
-            <div class="clue locked"><span>01</span><p>Evidence will appear when the case begins.</p><b>LOCKED</b></div>
+        <div class="category-chip chip-art">
+          <span>✦</span> ART & HISTORY
+        </div>
+
+        <div class="category-chip chip-sport">
+          <span>⚽</span> SPORTS
+        </div>
+
+        <div class="category-chip chip-trivia">
+          <span>?</span> TRIVIA
+        </div>
+      </div>
+
+      <button id="startButton" class="start-button">
+        <span>KEŞFE BAŞLA</span>
+        <b>↗</b>
+      </button>
+
+      <div class="hero-bottom">
+        <span><i></i> 18 CHALLENGES</span>
+        <span>03 CATEGORIES</span>
+        <span>81 CITIES</span>
+      </div>
+
+    </main>
+
+    <footer class="home-footer">
+      <span>36°–42° NORTH</span>
+      <span>YOUR JOURNEY STARTS HERE</span>
+      <span>26°–45° EAST</span>
+    </footer>
+
+  </section>
+
+
+  <!-- ZORLUK SEÇİMİ -->
+  <section id="difficultyScreen" class="screen difficulty-screen hidden">
+
+    <div class="difficulty-bg"></div>
+
+    <header class="inner-header">
+      <div class="brand">
+        <span class="brand-symbol">✳</span>
+        ROTA<span class="brand-dot">.</span>
+      </div>
+
+      <button id="difficultyHomeButton" class="back-button">
+        ← ANA MENÜ
+      </button>
+    </header>
+
+    <main class="difficulty-main">
+
+      <div class="section-label">
+        <span></span> YOUR NEXT ADVENTURE
+      </div>
+
+      <h2>
+        Seviyeni <span>seç.</span>
+      </h2>
+
+      <p class="difficulty-subtitle">
+        Her seviyede seni 6 farklı keşif bekliyor.
+      </p>
+
+      <div class="difficulty-grid">
+
+        <button class="difficulty-card easy-card" data-difficulty="easy">
+
+          <div class="card-top">
+            <span>01 / BEGINNER</span>
+            <span class="card-arrow">↗</span>
           </div>
-          <button id="hintBtn" class="hint-btn" disabled>＋ Request next clue <span>−5 sec</span></button>
-          <p class="hint-note">Each additional clue costs 5 seconds.</p>
+
+          <div class="difficulty-art easy-art">
+            <span>✧</span>
+            <i></i>
+          </div>
+
+          <div class="difficulty-name">KOLAY</div>
+
+          <p>Keşfe ilk adımını at.</p>
+
+          <div class="difficulty-bottom">
+            <span>06 SORU</span>
+            <span>04:00 DK</span>
+          </div>
+
+        </button>
+
+
+        <button class="difficulty-card medium-card" data-difficulty="medium">
+
+          <div class="card-top">
+            <span>02 / EXPLORER</span>
+            <span class="card-arrow">↗</span>
+          </div>
+
+          <div class="difficulty-art medium-art">
+            <span>⌖</span>
+            <i></i>
+          </div>
+
+          <div class="difficulty-name">ORTA</div>
+
+          <p>Bilgini ve yön duygunu sına.</p>
+
+          <div class="difficulty-bottom">
+            <span>06 SORU</span>
+            <span>03:00 DK</span>
+          </div>
+
+        </button>
+
+
+        <button class="difficulty-card hard-card" data-difficulty="hard">
+
+          <div class="card-top">
+            <span>03 / EXPERT</span>
+            <span class="card-arrow">↗</span>
+          </div>
+
+          <div class="difficulty-art hard-art">
+            <span>✹</span>
+            <i></i>
+          </div>
+
+          <div class="difficulty-name">ZOR</div>
+
+          <p>Gerçek kaşifler için.</p>
+
+          <div class="difficulty-bottom">
+            <span>06 SORU</span>
+            <span>02:30 DK</span>
+          </div>
+
+        </button>
+
+      </div>
+
+      <div class="difficulty-footer">
+        <span>♫ MUSIC</span>
+        <i>✦</i>
+        <span>ART & HISTORY</span>
+        <i>✦</i>
+        <span>⚽ SPORTS</span>
+      </div>
+
+    </main>
+
+  </section>
+
+
+  <!-- OYUN EKRANI -->
+  <section id="gameScreen" class="screen game-screen hidden">
+
+    <header class="game-header">
+
+      <div class="brand">
+        <span class="brand-symbol">✳</span>
+        ROTA<span class="brand-dot">.</span>
+      </div>
+
+      <div class="game-status">
+        <i></i>
+        <span id="difficultyStatus">ORTA</span>
+        CHALLENGE
+      </div>
+
+      <div class="header-actions">
+
+        <button id="soundToggle" class="sound-toggle">
+          ♫ SES AÇIK
+        </button>
+
+        <button id="gameHomeButton" class="back-button">
+          ANA MENÜ
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <main class="game-layout">
+
+      <!-- HARİTA -->
+      <section class="map-panel">
+
+        <div class="map-heading">
+
+          <div>
+            <div class="map-kicker">ROTA / TURKEY EXPEDITION</div>
+            <h2>HEDEFİ BUL</h2>
+          </div>
+
+          <div class="map-tag">
+            <i></i> LIVE MAP
+          </div>
+
         </div>
 
-        <div class="intel-grid">
-          <div class="intel"><span>TIME REMAINING</span><strong id="timer">90<small>s</small></strong></div>
-          <div class="intel"><span>CASE SCORE</span><strong id="score">0000</strong></div>
-          <div class="intel wide"><span>REMAINING LEADS</span><strong id="lives">♥ ♥ ♥</strong></div>
+        <div class="map-instruction">
+          <span class="instruction-dot"></span>
+          <span id="mapHint">
+            Hedef olduğunu düşündüğün konuma tıkla.
+          </span>
+          <small>ZOOM & EXPLORE</small>
         </div>
 
-        <button id="startBtn" class="main-btn">OPEN THE CASE <span>↗</span></button>
-        <button id="nextBtn" class="main-btn hidden">NEXT CASE <span>↗</span></button>
-        <button id="restartBtn" class="sub-btn hidden">Restart investigation</button>
-        <p class="small-instruction">FIELD NOTE: Zoom and pan the map. Click the suspected location to submit your lead.</p>
+        <div class="map-frame">
+          <div id="map"></div>
+
+          <div class="map-stamp">
+            ROTA <b>TR / 01</b>
+          </div>
+        </div>
+
+        <div class="map-footer">
+          <span>ESRI MAP DATA</span>
+          <span>HAVERSINE DISTANCE SYSTEM</span>
+        </div>
+
+      </section>
+
+
+      <!-- OYUN BİLGİLERİ -->
+      <aside class="game-sidebar">
+
+        <div class="stats-row">
+
+          <div class="stat-card score-card">
+            <small>TOPLAM PUAN</small>
+            <strong id="scoreDisplay">00000</strong>
+            <span>ROTA SCORE</span>
+          </div>
+
+          <div class="stat-card time-card">
+            <small>KALAN SÜRE</small>
+            <strong id="timeDisplay">03:00</strong>
+            <span>TIME LEFT</span>
+          </div>
+
+        </div>
+
+
+        <article class="question-card">
+
+          <div class="question-top">
+            <span id="categoryLabel">MUSIC</span>
+            <span id="questionNumber">01 / 06</span>
+          </div>
+
+          <div class="question-icon" id="questionIcon">♫</div>
+
+          <h2 id="questionTitle">Görev yükleniyor...</h2>
+
+          <p id="questionText"></p>
+
+          <div class="hint-box">
+            <div>✦ İPUCU <span>FIELD NOTE</span></div>
+            <p id="hintText"></p>
+          </div>
+
+        </article>
+
+
+        <div class="progress-area">
+
+          <div class="progress-heading">
+            <span>KEŞİF İLERLEMESİ</span>
+            <b id="progressText">0 / 6</b>
+          </div>
+
+          <div class="progress-track">
+            <i id="progressBar"></i>
+          </div>
+
+        </div>
+
+
+        <div class="attempt-card">
+
+          <div>
+            <small>DENEME HAKKI</small>
+            <strong id="attemptDisplay">● ● ●</strong>
+          </div>
+
+          <div>
+            <small>EN YAKIN TAHMİN</small>
+            <strong id="distanceDisplay">—</strong>
+          </div>
+
+        </div>
+
+
+        <div id="feedback" class="feedback">
+          <i></i>
+          <span id="feedbackText">
+            Haritada hedefini bul.
+          </span>
+        </div>
+
+
+        <button id="nextButton" class="primary-button next-button hidden">
+          SONRAKİ GÖREV ↗
+        </button>
+
+        <button id="restartButton" class="restart-button">
+          SEVİYEYİ YENİDEN BAŞLAT ↻
+        </button>
+
       </aside>
 
-      <section class="map-column">
-        <div class="map-toolbar">
-          <div><span class="map-pulse"></span><b>GLOBAL INVESTIGATION MAP</b><small>LIVE POSITION ANALYSIS</small></div>
-          <div class="coords-label">LAT <span id="latReadout">—</span><br>LON <span id="lonReadout">—</span></div>
-        </div>
-        <div id="map" aria-label="Interactive world map. Click to submit a location." role="application"></div>
-        <div class="map-legend">
-          <span><i class="legend-dot guess-dot"></i> YOUR LEAD</span>
-          <span><i class="legend-dot target-dot"></i> VERIFIED LOCATION</span>
-          <span class="map-credit">MAP DATA © OPENSTREETMAP</span>
-        </div>
-        <div id="mapMessage" class="map-message">Awaiting authorization. Open the case to begin your investigation.</div>
-      </section>
-    </section>
+    </main>
 
-    <footer><span>GEODETECTIVE / FIELD OPERATIONS DIVISION</span><span>TRUST THE EVIDENCE. QUESTION THE DISTANCE.</span></footer>
-  </main>
+  </section>
 
-  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <div class="modal-seal">✦</div>
-      <p class="eyebrow">INVESTIGATION REPORT</p>
-      <h2 id="modalTitle">Case closed</h2>
-      <p id="modalText"></p>
-      <div class="report-score"><span>TOTAL INVESTIGATION SCORE</span><strong id="finalScore">0000</strong></div>
-      <button id="modalBtn" class="main-btn">RETURN TO FIELD OFFICE <span>↗</span></button>
+
+  <!-- DOĞRU CEVAP PENCERESİ -->
+  <div id="answerOverlay" class="overlay hidden">
+
+    <div class="result-modal">
+
+      <div class="modal-label">
+        <span>ROTA DISCOVERY</span>
+        <span id="answerQuestionCount">01 / 06</span>
+      </div>
+
+      <div class="result-symbol">✳</div>
+
+      <small id="answerEyebrow">LOCATION DISCOVERED</small>
+
+      <h2 id="answerTitle"></h2>
+
+      <div class="result-photo">
+        <img id="answerPhoto" alt="Keşfedilen yer">
+        <span id="photoFallback">✦</span>
+      </div>
+
+      <p id="answerDescription"></p>
+
+      <div id="answerFact" class="result-fact"></div>
+
+      <div id="answerDistance" class="result-distance"></div>
+
+      <button id="continueButton" class="primary-button modal-button">
+        DEVAM ET ↗
+      </button>
+
     </div>
+
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="script.js"></script>
+
+  <!-- OYUN SONU -->
+  <div id="gameOverOverlay" class="overlay hidden">
+
+    <div class="result-modal game-over-modal">
+
+      <div class="result-symbol trophy">🏆</div>
+
+      <small>EXPEDITION COMPLETE</small>
+
+      <h2>Rotanı tamamladın!</h2>
+
+      <p>Keşif sonuçların hazır.</p>
+
+      <div class="final-score">
+        <small>TOPLAM ROTA PUANI</small>
+        <strong id="finalScore">00000</strong>
+      </div>
+
+      <p id="finalMessage"></p>
+
+      <div class="performance-panel">
+        <div class="performance-heading">
+          <span>TAHMİN ANALİZİ</span>
+          <small>MESAFE · KM</small>
+        </div>
+
+        <canvas id="performanceChart"></canvas>
+      </div>
+
+      <button id="playAgainButton" class="primary-button modal-button">
+        YENİDEN OYNA ↗
+      </button>
+
+      <button id="finalHomeButton" class="back-button home-return">
+        ANA MENÜYE DÖN
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+
 </body>
 </html>
