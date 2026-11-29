@@ -247,7 +247,6 @@ The map is displayed using Leaflet.js.
 
 These resources provide the geographical foundation for the game's location-based questions and interactions.
 
-## 10. AI Assistance and Learning
 
 ## 10. AI Assistance and Learning
 
